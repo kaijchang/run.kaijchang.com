@@ -6,6 +6,11 @@ on:
       - master
   schedule:
     - cron: "0 1 * * *"
+  workflow_dispatch:
+    inputs:
+      sweep_days:
+        description: Refetch the last N days to pick up late-uploaded runs
+        default: "30"
 
 jobs:
   deploy:
@@ -28,6 +33,7 @@ jobs:
         env:
           GATSBY_MAPBOX_TOKEN: ${{ secrets.GATSBY_MAPBOX_TOKEN }}
           GATSBY_SOURCE_STRAVA_TOKEN: ${{ secrets.GATSBY_SOURCE_STRAVA_TOKEN }}
+          STRAVA_SWEEP_DAYS: ${{ inputs.sweep_days }}
       - uses: actions/cache/save@v3
         with:
           path: |
